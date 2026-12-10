@@ -148,37 +148,49 @@ collections:
 
   # --------------------------------------------------------------- Servicios
   - name: services
-    label: Servicios
+    label: Encabezado de servicios
     files:
       - name: services
-        label: Servicios
+        label: Encabezado de servicios
         file: src/content/services/services.md
         fields:
           - { label: Etiqueta, name: eyebrow, widget: string }
           - { label: Título, name: title, widget: string }
           - { label: Descripción, name: description, widget: text }
-          - label: Servicios
-            name: services
-            widget: list
-            label_singular: Servicio
-            summary: "{{title}}"
-            fields:
-              - { label: Título, name: title, widget: string }
-              - { label: Descripción, name: description, widget: text }
-              - label: Icono
-                name: icon
-                widget: select
-                options:
-                  [scissors, smartphone, video, briefcase, mic, sliders-horizontal, palette, pen-tool, image, film, camera, monitor-play, megaphone, sparkles, music]
-              - { label: Etiqueta inferior, name: tag, widget: string }
-              - label: Color
-                name: accent
-                widget: select
-                default: orange
-                options:
-                  - { label: Naranja, value: orange }
-                  - { label: Rojo, value: red }
-                  - { label: Violeta, value: vivid }
+
+  - name: serviceItems
+    label: Servicios
+    label_singular: Servicio
+    description: Cada servicio es un archivo. El campo Orden define la posición.
+    folder: src/content/services/items
+    create: true
+    delete: true
+    identifier_field: title
+    summary: "{{order}}. {{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - label: Orden
+        name: order
+        widget: number
+        value_type: int
+        default: 1
+        hint: "1 aparece primero, 2 después, y así."
+      - { label: Título, name: title, widget: string }
+      - { label: Descripción, name: description, widget: text }
+      - label: Icono
+        name: icon
+        widget: select
+        options:
+          [scissors, smartphone, video, briefcase, mic, sliders-horizontal, palette, pen-tool, image, film, camera, monitor-play, megaphone, sparkles, music]
+      - { label: Etiqueta inferior, name: tag, widget: string }
+      - label: Color
+        name: accent
+        widget: select
+        default: orange
+        options:
+          - { label: Naranja, value: orange }
+          - { label: Rojo, value: red }
+          - { label: Violeta, value: vivid }
 
   # ---------------------------------------------------------------- Sobre mí
   - name: about
@@ -224,72 +236,96 @@ collections:
 
   # ----------------------------------------------------------------- Galería
   - name: gallery
-    label: Galería
-    media_folder: public/gallery
-    public_folder: /gallery
+    label: Encabezado de galería
     files:
       - name: gallery
-        label: Galería audiovisual
+        label: Encabezado de galería
         file: src/content/gallery/gallery.md
         fields:
           - { label: Etiqueta, name: eyebrow, widget: string }
           - { label: Título, name: title, widget: string }
-          - label: Fotos
-            name: items
-            widget: list
-            label_singular: Foto
-            summary: "{{title}}"
-            fields:
-              - { label: Imagen, name: image, widget: image }
-              - { label: Texto alternativo, name: alt, widget: string }
-              - { label: Título, name: title, widget: string, required: false }
-              - { label: Subtítulo, name: subtitle, widget: string, required: false }
-              - { label: Etiqueta, name: tag, widget: string, required: false }
-              - label: Color de la etiqueta
-                name: tag_color
-                widget: select
-                required: false
-                options:
-                  - { label: Naranja, value: orange }
-                  - { label: Rojo, value: red }
-              - label: Color del borde
-                name: accent
-                widget: select
-                default: orange
-                options:
-                  - { label: Naranja, value: orange }
-                  - { label: Rojo, value: red }
+
+  - name: galleryItems
+    label: Galería
+    label_singular: Foto
+    description: Cada foto es un archivo. El campo Orden define la posición.
+    folder: src/content/gallery/items
+    create: true
+    delete: true
+    identifier_field: title
+    summary: "{{order}}. {{title}}"
+    sortable_fields: [order, title]
+    media_folder: public/gallery
+    public_folder: /gallery
+    fields:
+      - label: Orden
+        name: order
+        widget: number
+        value_type: int
+        default: 1
+        hint: "1 aparece primero, 2 después, y así."
+      - { label: Imagen, name: image, widget: image }
+      - { label: Texto alternativo, name: alt, widget: string, hint: "Descripción de la foto para accesibilidad y SEO." }
+      - { label: Título, name: title, widget: string, required: false }
+      - { label: Subtítulo, name: subtitle, widget: string, required: false }
+      - { label: Etiqueta, name: tag, widget: string, required: false }
+      - label: Color de la etiqueta
+        name: tag_color
+        widget: select
+        required: false
+        options:
+          - { label: Naranja, value: orange }
+          - { label: Rojo, value: red }
+      - label: Color del borde
+        name: accent
+        widget: select
+        default: orange
+        options:
+          - { label: Naranja, value: orange }
+          - { label: Rojo, value: red }
 
   # ----------------------------------------------------------------- Proceso
   - name: process
-    label: Proceso
+    label: Encabezado de proceso
     files:
       - name: process
-        label: Proceso de trabajo
+        label: Encabezado de proceso
         file: src/content/process/process.md
         fields:
           - { label: Etiqueta, name: eyebrow, widget: string }
           - { label: Título, name: title, widget: string }
           - { label: Descripción, name: description, widget: text }
-          - label: Etapas
-            name: steps
-            widget: list
-            label_singular: Etapa
-            summary: "{{title}}"
-            fields:
-              - { label: Etapa, name: stage, widget: string }
-              - { label: Título, name: title, widget: string }
-              - { label: Texto, name: text, widget: text }
-              - { label: Entregable, name: deliverable, widget: string }
-              - label: Color
-                name: accent
-                widget: select
-                default: orange
-                options:
-                  - { label: Rojo, value: red }
-                  - { label: Naranja, value: orange }
-                  - { label: Violeta, value: vivid }
-                  - { label: Verde, value: emerald }
+
+  - name: processItems
+    label: Proceso
+    label_singular: Etapa
+    description: Cada etapa es un archivo. El campo Orden define la posición.
+    folder: src/content/process/items
+    create: true
+    delete: true
+    identifier_field: title
+    summary: "{{order}}. {{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - label: Orden
+        name: order
+        widget: number
+        value_type: int
+        default: 1
+        hint: "1 aparece primero, 2 después, y así."
+      - { label: Etapa, name: stage, widget: string }
+      - { label: Título, name: title, widget: string }
+      - { label: Texto, name: text, widget: text }
+      - { label: Entregable, name: deliverable, widget: string }
+      - label: Color
+        name: accent
+        widget: select
+        default: orange
+        options:
+          - { label: Rojo, value: red }
+          - { label: Naranja, value: orange }
+          - { label: Violeta, value: vivid }
+          - { label: Verde, value: emerald }
 
   # ---------------------------------------------------------------- Contacto
   - name: contact

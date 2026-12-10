@@ -80,20 +80,23 @@ const portfolio = defineCollection({
 });
 
 const services = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
+  loader: glob({ pattern: '*.md', base: './src/content/services' }),
   schema: z.object({
     eyebrow: z.string(),
     title: z.string(),
     description: z.string(),
-    services: z.array(
-      z.object({
-        title: z.string(),
-        description: z.string(),
-        icon: z.string(),
-        tag: z.string(),
-        accent: z.enum(['orange', 'red', 'vivid']),
-      }),
-    ),
+  }),
+});
+
+const serviceItems = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/services/items' }),
+  schema: z.object({
+    order: z.coerce.number().default(0),
+    title: z.string(),
+    description: z.string(),
+    icon: z.string(),
+    tag: z.string(),
+    accent: z.enum(['orange', 'red', 'vivid']),
   }),
 });
 
@@ -120,39 +123,45 @@ const about = defineCollection({
 });
 
 const gallery = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/gallery' }),
+  loader: glob({ pattern: '*.md', base: './src/content/gallery' }),
   schema: z.object({
     eyebrow: z.string(),
     title: z.string(),
-    items: z.array(
-      z.object({
-        image: z.string(),
-        alt: z.string(),
-        title: z.string().optional(),
-        subtitle: z.string().optional(),
-        tag: z.string().optional(),
-        tag_color: optionalTagColor,
-        accent: z.enum(['orange', 'red']),
-      }),
-    ),
+  }),
+});
+
+const galleryItems = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/gallery/items' }),
+  schema: z.object({
+    order: z.coerce.number().default(0),
+    image: z.string(),
+    alt: z.string(),
+    title: z.string().optional(),
+    subtitle: z.string().optional(),
+    tag: z.string().optional(),
+    tag_color: optionalTagColor,
+    accent: z.enum(['orange', 'red']),
   }),
 });
 
 const process = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/process' }),
+  loader: glob({ pattern: '*.md', base: './src/content/process' }),
   schema: z.object({
     eyebrow: z.string(),
     title: z.string(),
     description: z.string(),
-    steps: z.array(
-      z.object({
-        stage: z.string(),
-        title: z.string(),
-        text: z.string(),
-        deliverable: z.string(),
-        accent: z.enum(['red', 'orange', 'vivid', 'emerald']),
-      }),
-    ),
+  }),
+});
+
+const processItems = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/process/items' }),
+  schema: z.object({
+    order: z.coerce.number().default(0),
+    stage: z.string(),
+    title: z.string(),
+    text: z.string(),
+    deliverable: z.string(),
+    accent: z.enum(['red', 'orange', 'vivid', 'emerald']),
   }),
 });
 
@@ -175,8 +184,11 @@ export const collections = {
   hero,
   portfolio,
   services,
+  serviceItems,
   about,
   gallery,
+  galleryItems,
   process,
+  processItems,
   contact,
 };

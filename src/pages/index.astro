@@ -14,6 +14,10 @@ import ServicesSection from '../components/ServicesSection.astro';
 
 const videos = (await getCollection('videos')).sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
 
+const serviceItems = (await getCollection('serviceItems')).sort((a, b) => a.data.order - b.data.order);
+const galleryItems = (await getCollection('galleryItems')).sort((a, b) => a.data.order - b.data.order);
+const processItems = (await getCollection('processItems')).sort((a, b) => a.data.order - b.data.order);
+
 const site = (await getEntry('site', 'site'))!.data;
 const hero = (await getEntry('hero', 'hero'))!.data;
 const portfolio = (await getEntry('portfolio', 'portfolio'))!.data;
@@ -47,7 +51,7 @@ const structuredData = {
     addressCountry: 'PE',
   },
   sameAs: site.socials.map((social) => social.href),
-  knowsAbout: services.services.map((service) => service.title),
+  knowsAbout: serviceItems.map((item) => item.data.title),
 };
 ---
 
@@ -116,10 +120,10 @@ const structuredData = {
         title={portfolio.title}
         description={portfolio.description}
       />
-      <ServicesSection {...services} />
+      <ServicesSection {...services} services={serviceItems.map((item) => item.data)} />
       <AboutSection {...about} whatsapp_link={whatsappLink} />
-      <GallerySection {...gallery} />
-      <ProcessSection {...process} />
+      <GallerySection {...gallery} items={galleryItems.map((item) => item.data)} />
+      <ProcessSection {...process} steps={processItems.map((item) => item.data)} />
       <ContactSection
         {...contact}
         email={site.email}

@@ -15,10 +15,13 @@ GitHub y Netlify vuelve a desplegar el sitio automáticamente.
 | Inicio | `src/content/hero/hero.md` | Etiqueta, títulos, descripción, botones e imagen de fondo |
 | Portafolio (encabezado) | `src/content/portfolio/portfolio.md` | Etiqueta, título y descripción de la sección |
 | Videos del portafolio | `src/content/videos/*.md` | Un archivo por video |
-| Servicios | `src/content/services/services.md` | Encabezado y lista de servicios |
+| Encabezado de servicios | `src/content/services/services.md` | Etiqueta, título y descripción |
+| Servicios | `src/content/services/items/*.md` | Un archivo por servicio, con **Orden** |
 | Sobre mí | `src/content/about/about.md` | Foto, nombre, rol, frase, párrafos y cualidades |
-| Galería | `src/content/gallery/gallery.md` | Título y lista de fotos |
-| Proceso | `src/content/process/process.md` | Encabezado y etapas de trabajo |
+| Encabezado de galería | `src/content/gallery/gallery.md` | Etiqueta y título |
+| Galería | `src/content/gallery/items/*.md` | Una foto por archivo, con **Orden** |
+| Encabezado de proceso | `src/content/process/process.md` | Etiqueta, título y descripción |
+| Proceso | `src/content/process/items/*.md` | Una etapa por archivo, con **Orden** |
 | Contacto | `src/content/contact/contact.md` | Encabezado y etiquetas de contacto |
 
 Imágenes:
@@ -29,6 +32,10 @@ Imágenes:
 
 Los íconos se eligen de una lista (no hace falta escribir clases). Los colores
 también: cada elemento tiene un selector `Color`.
+
+Servicios, fotos de la galería y etapas del proceso son un archivo por elemento.
+El campo **Orden** (1, 2, 3…) define la posición en la página: se ordenan de
+menor a mayor.
 
 ## Requisitos (una sola vez)
 

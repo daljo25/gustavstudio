@@ -4,6 +4,7 @@ import { Icon } from 'astro-icon/components';
 type Accent = 'red' | 'orange' | 'vivid' | 'emerald';
 
 interface ProcessStep {
+  order: number;
   stage: string;
   title: string;
   text: string;
@@ -67,7 +68,7 @@ const accentStyles: Record<Accent, { hover: string; number: string; badge: strin
 
     <div class='relative z-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4'>
       {
-        steps.map((step, index) => (
+        steps.map((step) => (
           <div
             class={`group flex flex-col justify-between rounded-2xl border border-neutral-800 bg-brand-card p-6 transition-all ${accentStyles[step.accent].hover}`}
           >
@@ -76,7 +77,7 @@ const accentStyles: Record<Accent, { hover: string; number: string; badge: strin
                 <span
                   class={`font-heading text-3xl font-extrabold transition-transform group-hover:scale-110 ${accentStyles[step.accent].number}`}
                 >
-                  {String(index + 1).padStart(2, '0')}
+                  {String(step.order).padStart(2, '0')}
                 </span>
                 <span
                   class={`rounded px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${accentStyles[step.accent].badge}`}
