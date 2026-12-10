@@ -1,54 +1,61 @@
 ---
 import { Icon } from 'astro-icon/components';
 
-interface ContactCard {
-  label: string;
-  value: string;
-  href: string;
-  icon: string;
-  iconBox: string;
-  hover: string;
-  external?: boolean;
-}
-
-const whatsappLink =
-  'https://wa.me/51943604589?text=Hola%20Gustav,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20consultar%20sobre%20un%20proyecto%20audiovisual.';
-
-const contactCards: ContactCard[] = [
-  {
-    label: 'WHATSAPP OFICIAL',
-    value: '+51 943 604 589',
-    href: whatsappLink,
-    icon: 'lucide:message-circle',
-    iconBox: 'bg-emerald-500/10 text-emerald-400',
-    hover: 'hover:border-emerald-500',
-    external: true,
-  },
-  {
-    label: 'CORREO ELECTRÓNICO',
-    value: 'contacto@studiosgustav.com',
-    href: 'mailto:contacto@studiosgustav.com',
-    icon: 'lucide:mail',
-    iconBox: 'bg-brand-orange/10 text-brand-orange',
-    hover: 'hover:border-brand-orange',
-  },
-];
-
-const location = {
-  label: 'UBICACIÓN & COBERTURA',
-  value: 'Lima, Perú • Proyectos Globales Remotos',
-  icon: 'lucide:map-pin',
-};
-
 interface SocialLink {
   label: string;
   href: string;
   icon: string;
 }
 
-const socialLinks: SocialLink[] = [
-  { label: 'Instagram', href: 'https://www.instagram.com/gustav_studios', icon: 'lucide:instagram' },
-  { label: 'TikTok', href: 'https://www.tiktok.com/@elgustav_7', icon: 'lucide:music-2' },
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  whatsapp_label: string;
+  email_label: string;
+  location_label: string;
+  socials_heading: string;
+  email: string;
+  phone: string;
+  whatsapp_link: string;
+  location: string;
+  socials: SocialLink[];
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  whatsapp_label,
+  email_label,
+  location_label,
+  socials_heading,
+  email,
+  phone,
+  whatsapp_link,
+  location,
+  socials,
+} = Astro.props;
+
+const contactCards = [
+  {
+    label: whatsapp_label,
+    value: phone,
+    href: whatsapp_link,
+    icon: 'message-circle',
+    iconBox: 'bg-emerald-500/10 text-emerald-400',
+    hover: 'hover:border-emerald-500',
+    external: true,
+  },
+  {
+    label: email_label,
+    value: email,
+    href: `mailto:${email}`,
+    icon: 'mail',
+    iconBox: 'bg-brand-orange/10 text-brand-orange',
+    hover: 'hover:border-brand-orange',
+    external: false,
+  },
 ];
 ---
 
@@ -56,15 +63,15 @@ const socialLinks: SocialLink[] = [
   <div class='mx-auto flex max-w-3xl flex-col items-center text-center'>
     <div class='flex w-full flex-col items-center'>
       <span class='font-mono text-xs uppercase tracking-widest text-brand-orange'>
-        CONEXIÓN DIRECTA
+        {eyebrow}
       </span>
       <h2
         class='mt-1 font-heading text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl'
       >
-        HABLEMOS
+        {title}
       </h2>
       <p class='mt-4 max-w-xl text-sm leading-relaxed text-neutral-400 sm:text-base'>
-        "¿Tienes un Proyecto audiovisual en mente? Escríbeme, cuéntame que necesitas y hagámoslo realidad."
+        "{description}"
       </p>
 
       <div class='mt-8 flex w-full flex-col justify-center gap-5 sm:flex-row'>
@@ -79,7 +86,7 @@ const socialLinks: SocialLink[] = [
               <div
                 class={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg transition-transform group-hover:scale-110 ${card.iconBox}`}
               >
-                <Icon name={card.icon} class='h-6 w-6' />
+                <Icon name={`lucide:${card.icon}`} class='h-6 w-6' />
               </div>
               <div>
                 <div class='font-mono text-[11px] uppercase text-neutral-400'>{card.label}</div>
@@ -96,20 +103,20 @@ const socialLinks: SocialLink[] = [
         <div
           class='flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red'
         >
-          <Icon name={location.icon} class='h-6 w-6' />
+          <Icon name='lucide:map-pin' class='h-6 w-6' />
         </div>
         <div class='text-left'>
-          <div class='font-mono text-[11px] uppercase text-neutral-400'>{location.label}</div>
-          <div class='font-heading text-base font-bold text-white'>{location.value}</div>
+          <div class='font-mono text-[11px] uppercase text-neutral-400'>{location_label}</div>
+          <div class='font-heading text-base font-bold text-white'>{location}</div>
         </div>
       </div>
     </div>
 
     <div class='mt-8 flex w-full flex-col items-center border-t border-neutral-900 pt-6'>
-      <span class='font-mono text-xs uppercase text-neutral-500'>SÍGUEME EN REDES:</span>
+      <span class='font-mono text-xs uppercase text-neutral-500'>{socials_heading}</span>
       <div class='mt-3 flex items-center justify-center gap-3'>
         {
-          socialLinks.map((social) => (
+          socials.map((social) => (
             <a
               href={social.href}
               target='_blank'
@@ -118,7 +125,7 @@ const socialLinks: SocialLink[] = [
               aria-label={social.label}
               class='rounded-lg border border-neutral-800 bg-neutral-900 p-3 text-neutral-400 transition-colors hover:border-brand-orange hover:text-white'
             >
-              <Icon name={social.icon} class='h-5 w-5' />
+              <Icon name={`lucide:${social.icon}`} class='h-5 w-5' />
             </a>
           ))
         }

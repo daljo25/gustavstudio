@@ -1,22 +1,51 @@
 ---
 import { Icon } from 'astro-icon/components';
+
+interface SocialLink {
+  label: string;
+  href: string;
+  icon: string;
+}
+
+interface Props {
+  brand_name: string;
+  brand_accent: string;
+  footer_tagline: string;
+  email: string;
+  socials: SocialLink[];
+}
+
+const { brand_name, brand_accent, footer_tagline, email, socials } = Astro.props;
 ---
 
 <footer>
   <div class='mx-auto flex max-w-7xl flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between'>
     <div>
-      <div class='font-heading text-xl font-extrabold uppercase tracking-[-0.06em] text-white'>GUSTAV <span class='text-brand-red'>STUDIOS</span></div>
-      <p class='mt-2 text-sm text-neutral-500'>Edición y producción audiovisual.</p>
+      <div class='font-heading text-xl font-extrabold uppercase tracking-[-0.06em] text-white'>
+        {brand_name} <span class='text-brand-red'>{brand_accent}</span>
+      </div>
+      <p class='mt-2 text-sm text-neutral-500'>{footer_tagline}</p>
     </div>
 
     <div class='flex items-center gap-4 text-neutral-400'>
-      <a href='https://www.instagram.com/gustav_studios' target='_blank' rel='noopener noreferrer' class='rounded-full border border-neutral-800 p-2 transition hover:border-brand-orange hover:text-white' aria-label='Instagram'>
-        <Icon name='lucide:instagram' class='h-4 w-4' />
-      </a>
-      <a href='https://www.tiktok.com/@elgustav_7' target='_blank' rel='noopener noreferrer' class='rounded-full border border-neutral-800 p-2 transition hover:border-brand-orange hover:text-white' aria-label='TikTok'>
-        <Icon name='lucide:music-2' class='h-4 w-4' />
-      </a>
-      <a href='mailto:contacto@studiosgustav.com' class='rounded-full border border-neutral-800 p-2 transition hover:border-brand-orange hover:text-white' aria-label='Email'>
+      {
+        socials.map((social) => (
+          <a
+            href={social.href}
+            target='_blank'
+            rel='noopener noreferrer'
+            class='rounded-full border border-neutral-800 p-2 transition hover:border-brand-orange hover:text-white'
+            aria-label={social.label}
+          >
+            <Icon name={`lucide:${social.icon}`} class='h-4 w-4' />
+          </a>
+        ))
+      }
+      <a
+        href={`mailto:${email}`}
+        class='rounded-full border border-neutral-800 p-2 transition hover:border-brand-orange hover:text-white'
+        aria-label='Email'
+      >
         <Icon name='lucide:mail' class='h-4 w-4' />
       </a>
     </div>

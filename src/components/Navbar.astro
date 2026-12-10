@@ -15,6 +15,14 @@ const navLinks: NavLink[] = [
   { href: '#galeria', label: 'Galería' },
   { href: '#process', label: 'Proceso', mobileLabel: 'Proceso de Trabajo' },
 ];
+
+interface Props {
+  brand_name: string;
+  brand_accent: string;
+  tagline: string;
+}
+
+const { brand_name, brand_accent, tagline } = Astro.props;
 ---
 
 <header
@@ -32,13 +40,13 @@ const navLinks: NavLink[] = [
         <span
           class='font-heading text-xl font-extrabold tracking-tight text-white transition-colors group-hover:text-brand-orange'
         >
-          GUSTAV <span class='text-brand-red'>STUDIOS</span>
+          {brand_name} <span class='text-brand-red'>{brand_accent}</span>
         </span>
       </div>
       <span
         class='-mt-1 hidden pl-10 font-mono text-[10px] uppercase tracking-widest text-neutral-400 sm:block'
       >
-        Producción &amp; Edición de Videos
+        {tagline}
       </span>
     </a>
 

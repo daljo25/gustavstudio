@@ -1,0 +1,21 @@
+---
+brand_name: "GUSTAV"
+brand_accent: "STUDIOS"
+tagline: "Producción & Edición de Videos"
+footer_tagline: "Edición y producción audiovisual."
+email: "contacto@studiosgustav.com"
+phone: "+51 943 604 589"
+phone_digits: "51943604589"
+whatsapp_message: "Hola Gustav, vi tu portafolio y me gustaría consultar sobre un proyecto audiovisual."
+location: "Lima, Perú • Proyectos Globales Remotos"
+seo_title: "GUSTAV STUDIOS | Producción, edición y postproducción audiovisual en Lima"
+seo_description: "GUSTAV STUDIOS crea contenido audiovisual para marcas, negocios y creadores: reels, podcast, videos corporativos, edición de video y producción audiovisual en Lima, Perú."
+seo_keywords: "producción audiovisual, edición de video, reels, podcast, contenido para redes sociales, Lima Perú, GUSTAV STUDIOS"
+socials:
+  - label: "Instagram"
+    href: "https://www.instagram.com/gustav_studios"
+    icon: "instagram"
+  - label: "TikTok"
+    href: "https://www.tiktok.com/@elgustav_7"
+    icon: "music-2"
+---
