@@ -146,10 +146,10 @@ const modalData = videos.map((video: any) => ({
 <!-- Fullscreen video modal player -->
 <div
   id="videoModal"
-  class="pointer-events-none fixed inset-0 z-90 flex items-center justify-center bg-black/95 p-4 opacity-0 backdrop-blur-2xl transition-opacity duration-300 sm:p-6"
+  class="pointer-events-none fixed inset-0 z-90 flex items-center justify-center bg-black/95 p-4 pt-20 opacity-0 backdrop-blur-2xl transition-opacity duration-300 sm:p-6 sm:pt-24"
 >
   <div
-    class="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-5xl flex-col overflow-y-auto rounded-2xl border border-neutral-800 bg-brand-card shadow-2xl sm:max-h-[calc(100dvh-3rem)]"
+    class="relative flex max-h-[calc(100dvh-6rem)] w-full max-w-5xl flex-col overflow-y-auto rounded-2xl border border-neutral-800 bg-brand-card shadow-2xl sm:max-h-[calc(100dvh-7.5rem)]"
   >
     <div
       class="flex shrink-0 items-center justify-between border-b border-neutral-800 bg-neutral-950 p-4 sm:p-5"
@@ -176,7 +176,10 @@ const modalData = videos.map((video: any) => ({
       </button>
     </div>
 
-    <div class="relative aspect-video max-h-[55dvh] w-full shrink-0 bg-black">
+    <div
+      id="videoFrameWrap"
+      class="relative mx-auto aspect-video max-h-[55dvh] w-full shrink-0 bg-black"
+    >
       <div
         id="videoContainer"
         class="absolute inset-0 flex items-center justify-center"
@@ -237,6 +240,7 @@ const modalData = videos.map((video: any) => ({
 
   const videoModal = document.getElementById("videoModal");
   const videoContainer = document.getElementById("videoContainer");
+  const videoFrameWrap = document.getElementById("videoFrameWrap");
   const modalCategory = document.getElementById("modalCategory");
   const modalTitle = document.getElementById("modalTitle");
   const modalDescription = document.getElementById("modalDescription");
@@ -285,6 +289,26 @@ const modalData = videos.map((video: any) => ({
     }
   }
 
+  function toInstagramEmbed(url) {
+    try {
+      const parsed = new URL(url);
+      const host = parsed.hostname.replace(/^www\./, "");
+
+      if (host !== "instagram.com") return null;
+
+      const [type, code] = parsed.pathname.split("/").filter(Boolean);
+
+      if (!code) return null;
+      if (!["reel", "reels", "p", "tv"].includes(type)) return null;
+
+      const kind = type === "reels" ? "reel" : type;
+
+      return `https://www.instagram.com/${kind}/${code}/embed/`;
+    } catch {
+      return null;
+    }
+  }
+
   function toTikTokEmbed(url) {
     try {
       const parsed = new URL(url);
@@ -320,10 +344,64 @@ const modalData = videos.map((video: any) => ({
     if (tiktok) {
       return `<iframe class="h-full w-full" src="${tiktok}?autoplay=1&controls=1&description=0&music_info=0" title="${video.title}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
     }
+    const instagram = toInstagramEmbed(video.url);
+    if (instagram) {
+      return `<iframe class="h-full w-full" src="${instagram}" title="${video.title}" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    }
     if (/\.mp4($|\?)/i.test(video.url)) {
       return `<video class="h-full w-full object-contain" controls autoplay playsinline><source src="${video.url}" type="video/mp4" /></video>`;
     }
     return `<iframe class="h-full w-full" src="${video.url}" title="${video.title}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  }
+
+  function isInstagramUrl(url) {
+    return !!url && /instagram\.com\/(reel|reels|p|tv)\//.test(url);
+  }
+
+  function isVerticalVideo(url) {
+    if (!url) return false;
+    return (
+      isInstagramUrl(url) || /tiktok\.com\/[^/]+\/video\//.test(url)
+    );
+  }
+
+  function setPlayerOrientation(url) {
+    if (!videoFrameWrap) return;
+
+    const classes = [
+      "aspect-video",
+      "aspect-[9/16]",
+      "w-full",
+      "w-auto",
+      "w-[360px]",
+      "max-w-full",
+      "max-h-[55dvh]",
+      "max-h-[76dvh]",
+      "max-h-[68dvh]",
+      "h-[680px]",
+      "h-[68dvh]",
+    ];
+
+    videoFrameWrap.classList.remove(...classes);
+
+    if (isInstagramUrl(url)) {
+      videoFrameWrap.classList.add(
+        "w-[360px]",
+        "max-w-full",
+        "h-[680px]",
+        "max-h-[76dvh]",
+      );
+    } else if (isVerticalVideo(url)) {
+      videoFrameWrap.classList.add(
+        "aspect-[9/16]",
+        "w-auto",
+        "max-w-full",
+        "h-[68dvh]",
+        "max-h-[68dvh]",
+      );
+    } else {
+      videoFrameWrap.classList.add("aspect-video", "w-full", "max-h-[55dvh]");
+    }
   }
 
   function openVideoModal(videoId) {
@@ -351,6 +429,7 @@ const modalData = videos.map((video: any) => ({
     }
 
     videoContainer.innerHTML = buildPlayer(video);
+    setPlayerOrientation(video.url);
 
     videoModal.classList.remove("opacity-0", "pointer-events-none");
     document.body.classList.add("overflow-hidden");
