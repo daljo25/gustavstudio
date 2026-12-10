@@ -12,7 +12,9 @@ export default defineConfig({
         lucide: ['*'],
       },
     }),
-    sitemap(),
+    sitemap({
+      filter: (page) => !page.includes('/admin'),
+    }),
   ],
   vite: {
     plugins: [tailwindcss()],

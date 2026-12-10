@@ -1,0 +1,22 @@
+---
+// Panel de contenido (Sveltia CMS). Página estática e independiente del sitio:
+// carga el CMS desde CDN y su configuración está en /admin/config.yml
+export const prerender = true;
+---
+
+<!doctype html>
+<html lang='es'>
+  <head>
+    <meta charset='utf-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1' />
+    <meta name='robots' content='noindex, nofollow' />
+    <title>Panel de contenido | GUSTAV STUDIOS</title>
+    <link rel='icon' type='image/webp' href='/images/logo.webp' />
+  </head>
+  <body>
+    <script
+      is:inline
+      src='https://unpkg.com/@sveltia/cms@5.7.0/dist/sveltia-cms.js'
+    ></script>
+  </body>
+</html>
