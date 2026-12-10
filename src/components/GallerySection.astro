@@ -7,66 +7,19 @@ interface GalleryItem {
   image: string;
   alt: string;
   tag?: string;
-  tagColor?: 'orange' | 'red';
+  tag_color?: 'orange' | 'red';
   title?: string;
   subtitle?: string;
   accent: Accent;
 }
 
-const galleryItems: GalleryItem[] = [
-  {
-    image:
-      '/images/gallery/cert1.webp',
-    alt: 'Cámara Cinema Rig y Ópticas Anamórficas',
-    title: 'CERTIFICADO PRODUCCIÓN EN TV',
-    accent: 'orange',
-  },
-  {
-    image:
-      '/images/gallery/cert2.webp',
-    alt: 'Suite de Color Grading y Monitoreo HDR',
-    title: 'CERTIFICADO POSTPRODUCCIÓN RADIAL',
-    accent: 'red',
-  },
-  {
-    image:
-      '/images/gallery/nuevo-proyecto.webp',
-    alt: 'Dirección de Actores y Puesta en Escena',
-    title: 'PRÓXIMO PROYECTO',
-    subtitle: 'VLOG TRIBU EN 2 RUEDAS PRODUCCIÓN Y EDICIÓN',
-    accent: 'orange',
-  },
-  {
-    image:
-      '/images/gallery/equipos1.webp',
-    alt: 'Producción de Podcast y Grabación de Audio',
-    tag: 'PRODUCCIÓN Y EDICIÓN',
-    tagColor: 'red',
-    title: 'PROCESO DE EDICIÓN',
-    subtitle: 'PODCAST DEMENTES SIN FILTROS',
-    accent: 'red',
-  },
-  {
-    image:
-      '/images/gallery/equipos2.webp',
-    alt: 'Iluminación Escénica en Rodaje Comercial',
-    tag: 'PODCAST',
-    tagColor: 'orange',
-    title: 'EQUIPOS DE TRABAJO',
-    subtitle: 'EQUIPOS PROFESIONALES PARA GRABACIÓN DE PODCAST',
-    accent: 'orange',
-  },
-  {
-    image:
-      '/images/gallery/equipos3.webp',
-    alt: 'Composición VFX y Motion Graphics',
-    tag: 'VIDEO MUESTRA',
-    tagColor: 'red',
-    title: 'ZONA DE TRABAJO',
-    subtitle: 'DONDE NACE LA MAGIA',
-    accent: 'red',
-  },
-];
+interface Props {
+  eyebrow: string;
+  title: string;
+  items: GalleryItem[];
+}
+
+const { eyebrow, title, items } = Astro.props;
 
 const accentStyles: Record<Accent, { hover: string; shadow: string }> = {
   orange: { hover: 'hover:border-brand-orange', shadow: 'hover:shadow-glow-card' },
@@ -79,19 +32,19 @@ const accentStyles: Record<Accent, { hover: string; shadow: string }> = {
     <div class='mb-3 inline-flex items-center gap-2'>
       <span class='h-2 w-2 animate-pulse rounded-full bg-brand-red'></span>
       <span class='font-mono text-xs uppercase tracking-widest text-brand-orange'>
-        // GALERIA AUDIOVISUAL
+        {eyebrow}
       </span>
     </div>
     <h2
       class='mt-1 font-heading text-3xl font-extrabold uppercase tracking-tight text-white sm:text-5xl'
     >
-      CONOCIMIENTO Y EXPERIENCIA COMPROBABLE
+      {title}
     </h2>
   </div>
 
   <div class='grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'>
     {
-      galleryItems.map((item) => (
+      items.map((item) => (
         <div
           class={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-neutral-800/80 bg-brand-card transition-all duration-300 ${accentStyles[item.accent].hover} ${accentStyles[item.accent].shadow}`}
         >
@@ -107,7 +60,7 @@ const accentStyles: Record<Accent, { hover: string; shadow: string }> = {
             {item.tag && (
               <div class='absolute left-3 top-3'>
                 <span
-                  class={`rounded-md border border-neutral-700 bg-black/80 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider backdrop-blur-md ${item.tagColor === 'red' ? 'text-brand-red' : 'text-brand-orange'}`}
+                  class={`rounded-md border border-neutral-700 bg-black/80 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider backdrop-blur-md ${item.tag_color === 'red' ? 'text-brand-red' : 'text-brand-orange'}`}
                 >
                   {item.tag}
                 </span>

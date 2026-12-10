@@ -1,12 +1,35 @@
 ---
 import { Icon } from 'astro-icon/components';
 import Button from './ui/Button.astro';
+
+interface Props {
+  badge: string;
+  heading_line_1: string;
+  heading_line_2: string;
+  description: string;
+  primary_cta: { label: string; href: string };
+  secondary_cta: { label: string; href: string };
+  background_image: string;
+}
+
+const {
+  badge,
+  heading_line_1,
+  heading_line_2,
+  description,
+  primary_cta,
+  secondary_cta,
+  background_image,
+} = Astro.props;
+
+// El texto entre corchetes se pinta con el color de marca: "Transformo [ideas] en"
+const headingParts = heading_line_1.split(/(\[[^\]]*\])/).filter(Boolean);
 ---
 
 <section id='hero' class='relative min-h-screen overflow-hidden bg-brand-black pt-20'>
   <div class='absolute inset-0'>
     <img
-      src='/images/hero.avif'
+      src={background_image}
       alt='Fondo del hero de Gustav Studios'
       class='h-full w-full object-cover opacity-30 saturate-150 contrast-125'
     />
@@ -19,32 +42,37 @@ import Button from './ui/Button.astro';
     <div>
       <div class='mb-6 inline-flex items-center gap-2 rounded-full border border-neutral-800 bg-neutral-950/80 px-4 py-2 text-[10px] font-mono uppercase tracking-[0.26em] text-neutral-300 backdrop-blur-md'>
         <span class='h-2.5 w-2.5 rounded-full bg-brand-red shadow-[0_0_0_0_rgba(255,7,0,0.8)] animate-pulse [animation-duration:1s]'></span>
-        Disponible para proyectos
+        {badge}
       </div>
 
       <h1 class='max-w-3xl font-heading text-3xl font-extrabold uppercase leading-[0.9] tracking-[-0.08em] text-white sm:text-4xl md:text-5xl lg:text-[4.6rem]'>
         <span class='block'>
-          Transformo <span class='text-brand-red'>ideas</span> en
+          {
+            headingParts.map((part) =>
+              part.startsWith('[') && part.endsWith(']') ? (
+                <span class='text-brand-red'>{part.slice(1, -1)}</span>
+              ) : (
+                part
+              ),
+            )
+          }
         </span>
         <span class='block bg-gradient-to-r from-brand-red via-brand-orange to-white bg-clip-text text-transparent'>
-          historias que se ven.
+          {heading_line_2}
         </span>
       </h1>
 
       <p class='mt-6 max-w-xl text-pretty leading-relaxed text-neutral-300 sm:text-md'>
-        En Gustav Studios Somos especializado en edición de video profesional y postproducción audiovisual, enfocados en convertir
-material en bruto en piezas narrativas dinámicas, estéticas y altamente efectivas. Nos encargamos de todo el proceso técnico para que
-tú solo te preocupes por grabar. Con Gustav Estudios, garantizamos entregas puntuales, calidad impecable y un estilo personalizado que
-se alinea perfectamente con la identidad de tu marca.
+        {description}
       </p>
 
       <div class='mt-10 flex flex-col items-start gap-4 sm:flex-row'>
-        <Button href='#portfolio' variant='primary' size='lg'>
+        <Button href={primary_cta.href} variant='primary' size='lg'>
           <Icon name='lucide:play' class='h-4 w-4 fill-current' />
-          Ver portafolio
+          {primary_cta.label}
         </Button>
-        <Button href='#contact' variant='secondary' size='lg'>
-          Trabajemos juntos
+        <Button href={secondary_cta.href} variant='secondary' size='lg'>
+          {secondary_cta.label}
           <Icon name='lucide:arrow-right' class='h-4 w-4' />
         </Button>
       </div>
@@ -61,23 +89,4 @@ se alinea perfectamente con la identidad de tu marca.
       />
     </div>
   </div>
-
-    <!-- <div class='mt-12 grid w-full max-w-4xl grid-cols-2 gap-4 md:grid-cols-4'>
-      <div class='rounded-2xl border border-neutral-800 bg-neutral-950/70 p-4'>
-        <div class='font-heading text-3xl font-extrabold text-white'>120+</div>
-        <div class='mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400'>Proyectos</div>
-      </div>
-      <div class='rounded-2xl border border-neutral-800 bg-neutral-950/70 p-4'>
-        <div class='font-heading text-3xl font-extrabold text-white'>4K</div>
-        <div class='mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400'>Edición</div>
-      </div>
-      <div class='rounded-2xl border border-neutral-800 bg-neutral-950/70 p-4'>
-        <div class='font-heading text-3xl font-extrabold text-white'>7 años</div>
-        <div class='mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400'>Experiencia</div>
-      </div>
-      <div class='rounded-2xl border border-neutral-800 bg-neutral-950/70 p-4'>
-        <div class='font-heading text-3xl font-extrabold text-white'>24/7</div>
-        <div class='mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400'>Atención</div>
-      </div>
-    </div> -->
 </section>

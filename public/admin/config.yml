@@ -10,13 +10,93 @@ backend:
 
 site_url: https://studiosgustav.com
 
-# Las imágenes que se suban desde el panel van a la carpeta del portafolio
-media_folder: public/images/portfolio
-public_folder: /images/portfolio
+logo:
+  src: /images/logo.webp
+
+# Carpeta de imágenes por defecto
+media_folder: public/images
+public_folder: /images
 
 collections:
+  # ---------------------------------------------------------------- Ajustes
+  - name: site
+    label: Ajustes del sitio
+    description: Nombre de marca, contacto, redes y textos de SEO.
+    files:
+      - name: site
+        label: Marca y contacto
+        file: src/content/site/site.md
+        fields:
+          - { label: Nombre de marca, name: brand_name, widget: string }
+          - { label: Segunda parte de la marca, name: brand_accent, widget: string, hint: "Se muestra en rojo, por ejemplo STUDIOS." }
+          - { label: Lema del encabezado, name: tagline, widget: string }
+          - { label: Lema del pie de página, name: footer_tagline, widget: string }
+          - { label: Correo electrónico, name: email, widget: string }
+          - { label: Teléfono (visible), name: phone, widget: string }
+          - { label: Teléfono para WhatsApp (solo números), name: phone_digits, widget: string, hint: "Con código de país y sin espacios ni signos, por ejemplo 51943604589." }
+          - { label: Mensaje de WhatsApp, name: whatsapp_message, widget: text, hint: "Texto que aparece prellenado al abrir el chat." }
+          - { label: Ubicación, name: location, widget: string }
+          - label: Redes sociales
+            name: socials
+            widget: list
+            label_singular: Red social
+            fields:
+              - { label: Nombre, name: label, widget: string }
+              - { label: Enlace, name: href, widget: string }
+              - label: Icono
+                name: icon
+                widget: select
+                options: [instagram, music-2, youtube, facebook, linkedin, globe, mail, message-circle, phone]
+          - { label: Título SEO, name: seo_title, widget: string }
+          - { label: Descripción SEO, name: seo_description, widget: text }
+          - { label: Palabras clave SEO, name: seo_keywords, widget: text }
+
+  # ------------------------------------------------------------------ Inicio
+  - name: hero
+    label: Inicio
+    description: Primera pantalla de la web.
+    media_folder: public/images
+    public_folder: /images
+    files:
+      - name: hero
+        label: Hero
+        file: src/content/hero/hero.md
+        fields:
+          - { label: Etiqueta superior, name: badge, widget: string }
+          - label: "Título, línea 1"
+            name: heading_line_1
+            widget: string
+            hint: "Encerrá entre corchetes la palabra que va en rojo, por ejemplo: Transformo [ideas] en"
+          - { label: "Título, línea 2", name: heading_line_2, widget: string, hint: "Se muestra con el degradado de marca." }
+          - { label: Descripción, name: description, widget: text }
+          - label: Botón principal
+            name: primary_cta
+            widget: object
+            fields:
+              - { label: Texto, name: label, widget: string }
+              - { label: Enlace, name: href, widget: string, hint: "Por ejemplo #portfolio" }
+          - label: Botón secundario
+            name: secondary_cta
+            widget: object
+            fields:
+              - { label: Texto, name: label, widget: string }
+              - { label: Enlace, name: href, widget: string, hint: "Por ejemplo #contact" }
+          - { label: Imagen de fondo, name: background_image, widget: image }
+
+  # -------------------------------------------------------------- Portafolio
+  - name: portfolio
+    label: Portafolio (encabezado)
+    files:
+      - name: portfolio
+        label: Encabezado del portafolio
+        file: src/content/portfolio/portfolio.md
+        fields:
+          - { label: Etiqueta, name: eyebrow, widget: string }
+          - { label: Título, name: title, widget: string }
+          - { label: Descripción, name: description, widget: text }
+
   - name: videos
-    label: Portafolio audiovisual
+    label: Videos del portafolio
     label_singular: Video
     description: Videos que aparecen en la sección "Portafolio audiovisual".
     folder: src/content/videos
@@ -28,6 +108,8 @@ collections:
     identifier_field: title
     summary: "{{title}} — {{client}}"
     sortable_fields: [title, category, client, featured]
+    media_folder: public/images/portfolio
+    public_folder: /images/portfolio
     fields:
       - { label: Título, name: title, widget: string }
       - label: Categoría
@@ -63,3 +145,164 @@ collections:
         hint: "YouTube, Instagram, TikTok, Vimeo o un archivo MP4. Dejalo vacío para mostrar solo la portada."
       - { label: Año, name: year, widget: string, required: false }
       - { label: Software, name: software, widget: string, required: false }
+
+  # --------------------------------------------------------------- Servicios
+  - name: services
+    label: Servicios
+    files:
+      - name: services
+        label: Servicios
+        file: src/content/services/services.md
+        fields:
+          - { label: Etiqueta, name: eyebrow, widget: string }
+          - { label: Título, name: title, widget: string }
+          - { label: Descripción, name: description, widget: text }
+          - label: Servicios
+            name: services
+            widget: list
+            label_singular: Servicio
+            summary: "{{title}}"
+            fields:
+              - { label: Título, name: title, widget: string }
+              - { label: Descripción, name: description, widget: text }
+              - label: Icono
+                name: icon
+                widget: select
+                options:
+                  [scissors, smartphone, video, briefcase, mic, sliders-horizontal, palette, pen-tool, image, film, camera, monitor-play, megaphone, sparkles, music]
+              - { label: Etiqueta inferior, name: tag, widget: string }
+              - label: Color
+                name: accent
+                widget: select
+                default: orange
+                options:
+                  - { label: Naranja, value: orange }
+                  - { label: Rojo, value: red }
+                  - { label: Violeta, value: vivid }
+
+  # ---------------------------------------------------------------- Sobre mí
+  - name: about
+    label: Sobre mí
+    media_folder: public/images
+    public_folder: /images
+    files:
+      - name: about
+        label: Sobre mí
+        file: src/content/about/about.md
+        fields:
+          - { label: Etiqueta, name: eyebrow, widget: string }
+          - { label: Título, name: title, widget: string }
+          - { label: Foto, name: image, widget: image, hint: "Ideal vertical, por ejemplo 810 x 1080." }
+          - { label: Texto alternativo de la foto, name: image_alt, widget: string }
+          - { label: Nombre, name: name, widget: string }
+          - { label: Rol, name: role, widget: string }
+          - { label: Frase destacada, name: quote, widget: text }
+          - label: Párrafos
+            name: paragraphs
+            widget: list
+            label_singular: Párrafo
+            field: { label: Párrafo, name: text, widget: text }
+          - label: Cualidades
+            name: highlights
+            widget: list
+            label_singular: Cualidad
+            summary: "{{title}}"
+            fields:
+              - { label: Título, name: title, widget: string }
+              - { label: Texto, name: text, widget: string }
+              - label: Icono
+                name: icon
+                widget: select
+                options: [zap, target, heart, award, sparkles, palette, camera, users, lightbulb, star]
+              - label: Color
+                name: accent
+                widget: select
+                default: orange
+                options:
+                  - { label: Naranja, value: orange }
+                  - { label: Rojo, value: red }
+
+  # ----------------------------------------------------------------- Galería
+  - name: gallery
+    label: Galería
+    media_folder: public/gallery
+    public_folder: /gallery
+    files:
+      - name: gallery
+        label: Galería audiovisual
+        file: src/content/gallery/gallery.md
+        fields:
+          - { label: Etiqueta, name: eyebrow, widget: string }
+          - { label: Título, name: title, widget: string }
+          - label: Fotos
+            name: items
+            widget: list
+            label_singular: Foto
+            summary: "{{title}}"
+            fields:
+              - { label: Imagen, name: image, widget: image }
+              - { label: Texto alternativo, name: alt, widget: string }
+              - { label: Título, name: title, widget: string, required: false }
+              - { label: Subtítulo, name: subtitle, widget: string, required: false }
+              - { label: Etiqueta, name: tag, widget: string, required: false }
+              - label: Color de la etiqueta
+                name: tag_color
+                widget: select
+                required: false
+                options:
+                  - { label: Naranja, value: orange }
+                  - { label: Rojo, value: red }
+              - label: Color del borde
+                name: accent
+                widget: select
+                default: orange
+                options:
+                  - { label: Naranja, value: orange }
+                  - { label: Rojo, value: red }
+
+  # ----------------------------------------------------------------- Proceso
+  - name: process
+    label: Proceso
+    files:
+      - name: process
+        label: Proceso de trabajo
+        file: src/content/process/process.md
+        fields:
+          - { label: Etiqueta, name: eyebrow, widget: string }
+          - { label: Título, name: title, widget: string }
+          - { label: Descripción, name: description, widget: text }
+          - label: Etapas
+            name: steps
+            widget: list
+            label_singular: Etapa
+            summary: "{{title}}"
+            fields:
+              - { label: Etapa, name: stage, widget: string }
+              - { label: Título, name: title, widget: string }
+              - { label: Texto, name: text, widget: text }
+              - { label: Entregable, name: deliverable, widget: string }
+              - label: Color
+                name: accent
+                widget: select
+                default: orange
+                options:
+                  - { label: Rojo, value: red }
+                  - { label: Naranja, value: orange }
+                  - { label: Violeta, value: vivid }
+                  - { label: Verde, value: emerald }
+
+  # ---------------------------------------------------------------- Contacto
+  - name: contact
+    label: Contacto
+    files:
+      - name: contact
+        label: Sección de contacto
+        file: src/content/contact/contact.md
+        fields:
+          - { label: Etiqueta, name: eyebrow, widget: string }
+          - { label: Título, name: title, widget: string }
+          - { label: Descripción, name: description, widget: text }
+          - { label: Etiqueta de WhatsApp, name: whatsapp_label, widget: string }
+          - { label: Etiqueta de correo, name: email_label, widget: string }
+          - { label: Etiqueta de ubicación, name: location_label, widget: string }
+          - { label: Texto de redes, name: socials_heading, widget: string }

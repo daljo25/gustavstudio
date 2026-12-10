@@ -1,7 +1,17 @@
 ---
 import { Icon } from "astro-icon/components";
 
-const { videos = [] } = Astro.props as { videos?: Array<Record<string, any>> };
+const {
+  videos = [],
+  eyebrow = "Trabajos seleccionados",
+  title = "Portafolio audiovisual",
+  description = "Cada proyecto cuenta una historia.",
+} = Astro.props as {
+  videos?: Array<Record<string, any>>;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+};
 
 const normalizeCategory = (category: unknown): string => {
   const value = typeof category === "string" ? category : "otros";
@@ -59,18 +69,16 @@ const modalData = videos.map((video: any) => ({
     <div>
       <span
         class="font-mono text-[11px] uppercase tracking-[0.28em] text-brand-orange"
-        >Trabajos seleccionados</span
+        >{eyebrow}</span
       >
       <h2
         class="mt-3 font-heading text-4xl font-extrabold uppercase tracking-[-0.06em] text-white sm:text-5xl"
       >
-        Portafolio audiovisual
+        {title}
       </h2>
     </div>
     <p class="max-w-xl text-sm leading-relaxed text-neutral-400">
-      Cada proyecto cuenta una historia. Filtro por categoría y descubre piezas
-      pensadas para capturar atención, generar engagement y convertir mirada en
-      acción.
+      {description}
     </p>
   </div>
 
@@ -438,7 +446,7 @@ const modalData = videos.map((video: any) => ({
   function closeVideoModal() {
     if (!videoModal || !videoContainer) return;
     videoModal.classList.add("opacity-0", "pointer-events-none");
-    videoContainer.innerHTML = "";
+    videoContainer.replaceChildren();
     document.body.classList.remove("overflow-hidden");
   }
 

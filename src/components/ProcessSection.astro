@@ -4,7 +4,6 @@ import { Icon } from 'astro-icon/components';
 type Accent = 'red' | 'orange' | 'vivid' | 'emerald';
 
 interface ProcessStep {
-  number: string;
   stage: string;
   title: string;
   text: string;
@@ -12,40 +11,14 @@ interface ProcessStep {
   accent: Accent;
 }
 
-const steps: ProcessStep[] = [
-  {
-    number: '01',
-    stage: 'ETAPA INICIAL',
-    title: 'IDEA & BRIEF',
-    text: 'Entendemos el objetivo, concepto, tono, plataforma destino y la audiencia a la que quieres impactar.',
-    deliverable: 'Definición de estilo y guion',
-    accent: 'red',
-  },
-  {
-    number: '02',
-    stage: 'DESARROLLO',
-    title: 'PRODUCCIÓN',
-    text: 'Organizamos, seleccionamos y desarrollamos el material grabado o preparamos el rodaje audiovisual.',
-    deliverable: 'Captura y selección de tomas',
-    accent: 'orange',
-  },
-  {
-    number: '03',
-    stage: 'POSTPRODUCCIÓN',
-    title: 'EDICIÓN',
-    text: 'Construimos ritmo, narrativa, revisamos color, iluminación, efectos de sonido y diseño de movimiento.',
-    deliverable: 'Montaje y color grading',
-    accent: 'vivid',
-  },
-  {
-    number: '04',
-    stage: 'FINAL',
-    title: 'ENTREGA',
-    text: 'Ronda de revisión, optimización de códecs y exportación en alta resolución listo para publicar.',
-    deliverable: 'Master final 4K/FullHD',
-    accent: 'emerald',
-  },
-];
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  steps: ProcessStep[];
+}
+
+const { eyebrow, title, description, steps } = Astro.props;
 
 const accentStyles: Record<Accent, { hover: string; number: string; badge: string }> = {
   red: {
@@ -74,16 +47,15 @@ const accentStyles: Record<Accent, { hover: string; number: string; badge: strin
 <section id='process' class='mx-auto max-w-7xl px-5 py-20 sm:px-8'>
   <div class='mx-auto mb-16 max-w-3xl text-center'>
     <span class='font-mono text-xs uppercase tracking-widest text-brand-orange'>
-      METODOLOGÍA CLARA
+      {eyebrow}
     </span>
     <h2
       class='mt-2 font-heading text-3xl font-extrabold uppercase tracking-tight text-white sm:text-5xl'
     >
-      DEL CONCEPTO AL VIDEO FINAL
+      {title}
     </h2>
     <p class='mt-4 text-sm text-neutral-400 sm:text-base'>
-      Un flujo estructurado en 4 fases para garantizar que cada entrega cumpla tus expectativas
-      de tiempo, estética y resultados.
+      {description}
     </p>
   </div>
 
@@ -95,7 +67,7 @@ const accentStyles: Record<Accent, { hover: string; number: string; badge: strin
 
     <div class='relative z-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4'>
       {
-        steps.map((step) => (
+        steps.map((step, index) => (
           <div
             class={`group flex flex-col justify-between rounded-2xl border border-neutral-800 bg-brand-card p-6 transition-all ${accentStyles[step.accent].hover}`}
           >
@@ -104,7 +76,7 @@ const accentStyles: Record<Accent, { hover: string; number: string; badge: strin
                 <span
                   class={`font-heading text-3xl font-extrabold transition-transform group-hover:scale-110 ${accentStyles[step.accent].number}`}
                 >
-                  {step.number}
+                  {String(index + 1).padStart(2, '0')}
                 </span>
                 <span
                   class={`rounded px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${accentStyles[step.accent].badge}`}

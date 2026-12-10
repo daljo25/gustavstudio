@@ -1,13 +1,34 @@
 # Panel de contenido (/admin)
 
-El sitio usa [Sveltia CMS](https://sveltiacms.app/) para editar los videos del
-portafolio desde el navegador, sin base de datos. Cada guardado hace un commit a
+El sitio usa [Sveltia CMS](https://sveltiacms.app/) para editar todo el
+contenido desde el navegador, sin base de datos. Cada guardado hace un commit a
 GitHub y Netlify vuelve a desplegar el sitio automáticamente.
 
 - Panel: `https://studiosgustav.com/admin/`
 - Configuración: `public/admin/config.yml`
-- Contenido editable: `src/content/videos/*.md`
-- Imágenes: `public/images/portfolio/`
+
+## Qué se puede editar
+
+| Sección del panel | Archivo | Contenido |
+| --- | --- | --- |
+| Ajustes del sitio | `src/content/site/site.md` | Marca, lema, correo, teléfono, WhatsApp, ubicación, redes y SEO |
+| Inicio | `src/content/hero/hero.md` | Etiqueta, títulos, descripción, botones e imagen de fondo |
+| Portafolio (encabezado) | `src/content/portfolio/portfolio.md` | Etiqueta, título y descripción de la sección |
+| Videos del portafolio | `src/content/videos/*.md` | Un archivo por video |
+| Servicios | `src/content/services/services.md` | Encabezado y lista de servicios |
+| Sobre mí | `src/content/about/about.md` | Foto, nombre, rol, frase, párrafos y cualidades |
+| Galería | `src/content/gallery/gallery.md` | Título y lista de fotos |
+| Proceso | `src/content/process/process.md` | Encabezado y etapas de trabajo |
+| Contacto | `src/content/contact/contact.md` | Encabezado y etiquetas de contacto |
+
+Imágenes:
+
+- Fotos de la galería: `public/gallery/` → se sirven en `/gallery/...`
+- Portadas de videos: `public/images/portfolio/`
+- Fotos del hero y de "Sobre mí": `public/images/`
+
+Los íconos se eligen de una lista (no hace falta escribir clases). Los colores
+también: cada elemento tiene un selector `Color`.
 
 ## Requisitos (una sola vez)
 
@@ -41,17 +62,23 @@ configurar `base_url` en `config.yml`: Sveltia usa Netlify como cliente OAuth.
 
 1. Entrar a `https://studiosgustav.com/admin/`.
 2. **Iniciar sesión con GitHub**.
-3. Elegir **Portafolio audiovisual** y crear, editar o borrar videos.
+3. Elegir la sección en el menú lateral y editar.
 4. **Save** (o **Publish**): el CMS hace el commit y Netlify redespliega en
    aproximadamente un minuto.
-
-Los campos coinciden con los que usa el sitio: título, categoría, cliente,
-duración, portada, descripción, destacado, enlace del video, año y software.
 
 ### Enlaces de video soportados
 
 YouTube, Instagram (reels y posts), TikTok, Vimeo y archivos `.mp4`. Si se deja
 vacío, la tarjeta muestra solo la portada.
+
+### Título del hero con palabra destacada
+
+En `Inicio → Título, línea 1`, el texto entre corchetes se pinta con el color de
+marca:
+
+```
+Transformo [ideas] en
+```
 
 ## Pruebas locales
 
@@ -68,5 +95,5 @@ File System Access API (Chrome, Edge o Brave).
   `https://api.netlify.com/auth/done` y que el proveedor esté instalado en
   Netlify. Si el panel se sirve desde un dominio distinto al principal del
   sitio en Netlify, agregar `site_domain: studiosgustav.com` en `backend`.
-- Las imágenes subidas quedan en `public/images/portfolio/` y viajan en el
-  commit. Conviene subirlas ya optimizadas (JPG/PNG livianos o WebP).
+- Las imágenes viajan en el commit. Conviene subirlas ya optimizadas
+  (JPG/PNG livianos o WebP).
